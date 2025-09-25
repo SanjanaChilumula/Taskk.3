@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Web Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    header, footer {
+      background-color:black;
+      color: white;
+      padding: 16px;
+      text-align: center;
+    }
+
+    main {
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .card {
+      background-color:  pink;
+      padding: 16px;
+      flex: 1 1 100%;
+    }
+
+    @media (min-width: 600px) {
+      .card {
+        flex: 1 1 48%;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .card {
+        flex: 1 1 30%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header><h1>Responsive Layout</h1></header>
+  <main>
+    <div class="card">Card 1</div>
+    <div class="card">Card 2</div>
+    <div class="card">Card 3</div>
+  </main>
+  <footer><p>&copy; 2025 Responsive Design</p></footer>
+</body>
+</html>

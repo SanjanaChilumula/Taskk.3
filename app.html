@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  
+  <meta charset="UTF-8">
+  <title>JavaScript Quiz</title>
+  <style>
+    body { font-family: sans-serif; padding: 2rem; }
+    .question { margin-bottom: 1rem; }
+    button { margin-top: 1rem; }
+  </style>
+</head>
+<body>
+
+  <div id="quiz-container">
+    <div id="question" class="question"></div>
+    <div id="choices"></div>
+    <button onclick="nextQuestion()">Next</button>
+  </div>
+  <p id="result"></p>
+
+  <script>
+    const quiz = [
+      {
+        question: "What is 2 + 2?",
+        choices: ["3", "4", "5"],
+        correct: "4"
+      },
+      {
+        question: "Capital of France?",
+        choices: ["London", "Berlin", "Paris"],
+        correct: "Paris"
+      }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    function showQuestion() {
+      const q = quiz[current];
+      document.getElementById("question").textContent = q.question;
+      const choicesDiv = document.getElementById("choices");
+      choicesDiv.innerHTML = "";
+
+      q.choices.forEach(choice => {
+        const btn = document.createElement("button");
+        btn.textContent = choice;
+        btn.onclick = () => {
+          if (choice === q.correct) score++;
+          nextQuestion();
+        };
+        choicesDiv.appendChild(btn);
+      });
+    }
+
+    function nextQuestion() {
+      current++;
+      if (current < quiz.length) {
+        showQuestion();
+      } else {
+        document.getElementById("quiz-container").style.display = "none";
+        document.getElementById("result").textContent = You scored $`{score}/${quiz.length}`;
+      }
+    }
+
+    showQuestion();
+  </script>
+
+</body>
+</html>
